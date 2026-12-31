@@ -1,0 +1,82 @@
+{
+ "rate_card_usd_per_1m": {
+  "input": 2,
+  "output": 12,
+  "cache_read": 0.2
+ },
+ "model": "Gemini Neon XHigh",
+ "arms": {
+  "n_soloA": {
+   "sessions": 4,
+   "agent_hours": 2.55,
+   "tokens": 175147150,
+   "tool_calls": 942,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 48.65
+  },
+  "n_team4A": {
+   "sessions": 8,
+   "agent_hours": 3.86,
+   "tokens": 282600313,
+   "tool_calls": 1172,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 76.0
+  },
+  "n_team8A": {
+   "sessions": 16,
+   "agent_hours": 3.68,
+   "tokens": 190068055,
+   "tool_calls": 1280,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 56.42
+  },
+  "n_soloB": {
+   "sessions": 5,
+   "agent_hours": 2.57,
+   "tokens": 134521636,
+   "tool_calls": 616,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 43.9
+  },
+  "n_team4B": {
+   "sessions": 8,
+   "agent_hours": 4.34,
+   "tokens": 253413199,
+   "tool_calls": 1087,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 77.5
+  },
+  "n_team8B": {
+   "sessions": 23,
+   "agent_hours": 7.93,
+   "tokens": 405656252,
+   "tool_calls": 1814,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 123.27
+  },
+  "n_fresh1B": {
+   "sessions": 5,
+   "agent_hours": 0.96,
+   "tokens": 23921374,
+   "tool_calls": 232,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 11.82
+  },
+  "n_sub1B": {
+   "sessions": 17,
+   "agent_hours": 5.64,
+   "tokens": 178415830,
+   "tool_calls": 1149,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 70.96
+  },
+  "n_sub1B_qa": {
+   "sessions": 22,
+   "agent_hours": 5.52,
+   "tokens": 111133027,
+   "tool_calls": 971,
+   "off_whitelist_tool_calls": 0,
+   "est_cost_usd": 56.2
+  }
+ }
+}

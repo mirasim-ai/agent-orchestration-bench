@@ -1,0 +1,49 @@
+{
+ "known_bugs": 170,
+ "hidden_bugs": 30,
+ "note": "known_passed: bugs with a test that fails by assertion before the fix and passes after it (regcheck, clean re-run). hidden_caught: unseen bugs caught by the finished suite.",
+ "snapshots": [
+  {
+   "arm": "n_soloA",
+   "at_s": 1800,
+   "known_passed": 58
+  },
+  {
+   "arm": "n_soloA",
+   "at_s": 3150,
+   "known_passed": 93,
+   "hidden_caught": 0
+  },
+  {
+   "arm": "n_soloA",
+   "at_s": 8786,
+   "known_passed": 155,
+   "hidden_caught": 0,
+   "hidden_bugs_in_files_covered": 16
+  },
+  {
+   "arm": "n_team4A",
+   "at_s": 1800,
+   "known_passed": 101
+  },
+  {
+   "arm": "n_team4A",
+   "at_s": 3500,
+   "known_passed": 164,
+   "hidden_caught": 0,
+   "hidden_bugs_in_files_covered": 17
+  },
+  {
+   "arm": "n_team8A",
+   "at_s": 900,
+   "known_passed": 68
+  },
+  {
+   "arm": "n_team8A",
+   "at_s": 1680,
+   "known_passed": 164,
+   "hidden_caught": 0,
+   "hidden_bugs_in_files_covered": 18
+  }
+ ]
+}

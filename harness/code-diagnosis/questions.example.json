@@ -1,0 +1,8 @@
+[
+  {
+    "id": "q001",
+    "symptom": "What the user saw, in the user's words. No cause, file or function name.",
+    "truth": "The real root cause, taken from the fix commit. Only the judge sees this.",
+    "core": ["src/path/of/the/broken/file.ts"]
+  }
+]

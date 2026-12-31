@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""任务板。task add "标题" ["说明"] | list [all] | claim [编号] | done 编号 "交接" | drop 编号 "原因" | show 编号"""
+import json, sys, fcntl, time, os
+
+F = '/shared/tasks.json'
+me = os.environ.get('ME', '?')
+a = sys.argv[1:] or ['list']
+with open('/shared/.lock', 'w') as L:
+    fcntl.flock(L, fcntl.LOCK_EX)
+    try:
+        T = json.load(open(F))
+    except Exception:
+        T = []
+    c = a[0]
+    by = {t['id']: t for t in T}
+    now = time.time()
+    # 领了超过 50 分钟没交的自动放回
+    for t in T:
+        if t['s'] == 'doing' and now - t['at'] > 3000:
+            t['s'] = 'open'
+            t['who'] = None
+    if c == 'add':
+        i = max([t['id'] for t in T] or [0]) + 1
+        T.append(dict(id=i, t=a[1], d=a[2] if len(a) > 2 else '', s='open', who=None, at=now, h=''))
+        print('已加', i)
+    elif c == 'claim':
+        t = by.get(int(a[1])) if len(a) > 1 else next((t for t in T if t['s'] == 'open'), None)
+        if not t or t['s'] != 'open':
+            print('没有可领的任务' if not t else f"{t['id']} 已经是 {t['s']}（{t['who']}）")
+        else:
+            t.update(s='doing', who=me, at=now)
+            print(f"领到 {t['id']} {t['t']}\n{t['d']}")
+    elif c in ('done', 'drop'):
+        t = by[int(a[1])]
+        t.update(s='done' if c == 'done' else 'dropped', who=me, at=now, h=a[2] if len(a) > 2 else '')
+        print('ok')
+    elif c == 'show':
+        print(json.dumps(by[int(a[1])], ensure_ascii=False, indent=1))
+    else:
+        o = [t for t in T if len(a) > 1 or t['s'] in ('open', 'doing')]
+        print(
+            f"open {sum(t['s']=='open' for t in T)} doing {sum(t['s']=='doing' for t in T)} done {sum(t['s']=='done' for t in T)} dropped {sum(t['s']=='dropped' for t in T)}"
+        )
+        for t in o[-120:]:
+            print(t['id'], t['s'], t['who'] or '-', t['t'], ('｜交接：' + t['h'][:160]) if t['h'] else '')
+    json.dump(T, open(F + '.n', 'w'), ensure_ascii=False)
+    os.replace(F + '.n', F)

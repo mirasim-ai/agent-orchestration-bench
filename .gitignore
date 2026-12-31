@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+node_modules/
+/out/
+harness/STOP-*
+harness/REFUSALS
+harness/hiddenbench/benchmark.json
+harness/hiddenbench/res-*.jsonl
+harness/code-diagnosis/questions.json
+harness/code-diagnosis/src/
+harness/code-diagnosis/runs/
