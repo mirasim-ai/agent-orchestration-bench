@@ -64,3 +64,11 @@ Put `up.sh` and `task` on the Docker host as above, the contents of `regression/
 ## Audit
 
 `audit/usage.py <brain dir> <conversation id>…` produced the numbers in `results/sessions.jsonl`.
+
+`audit/tool_calls.py <sessions root>` audits Mira session records (`<agent>/<session>/turns.jsonl`) for tool-call waiting time. It reports gross tool time, per-session union waiting, foreground waiting excluding background `Workflow` lifetimes, per-tool long tails, and failed/rerun workflows. It prints only metadata and tool summaries, never command bodies or session text.
+
+```sh
+python3 harness/audit/tool_calls.py ~/.mirasim/sessions
+python3 harness/audit/tool_calls.py ~/.mirasim/sessions --json
+python3 -m unittest discover -s harness/audit -p 'test_*.py'
+```
